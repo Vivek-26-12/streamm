@@ -16,10 +16,11 @@ const PORT = process.env.PORT || 5000;
 
 // Create folders if they don't exist
 const folders = [
-  'd:\\Songs\\Pendrive\\movies\\Streamm\\backend\\movies',
-  'd:\\Songs\\Pendrive\\movies\\Streamm\\backend\\cache\\posters',
-  'd:\\Songs\\Pendrive\\movies\\Streamm\\backend\\cache\\transcode',
-  'd:\\Songs\\Pendrive\\movies\\Streamm\\backend\\cache\\subtitles'
+  process.env.LIBRARY_PATHS || './movies',
+  process.env.POSTER_CACHE_DIR || './cache/posters',
+  process.env.TRANSCODE_CACHE_DIR || './cache/transcode',
+  process.env.SUBTITLE_CACHE_DIR || './cache/subtitles',
+  './database'
 ];
 folders.forEach(f => {
   if (!fs.existsSync(f)) {
@@ -37,10 +38,15 @@ app.use(helmet({
   crossOriginEmbedderPolicy: false
 }));
 
+const allowedOrigin = (process.env.CORS_ORIGIN || 'https://streamm-one.vercel.app').replace(/\/$/, '');
+
 app.use(cors({
   origin: (origin, callback) => {
-    // Dynamically mirror any request origin to fully support credentials: true
-    callback(null, true);
+    if (origin === allowedOrigin) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
   },
   credentials: true
 }));

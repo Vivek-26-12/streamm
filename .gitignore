@@ -51,3 +51,9 @@ cache/
 *.db
 *.db-journal
 *.db-wal
+
+# Interview preparation and architecture notes
+EXPLANATION.md
+PROJECT_EXPLANATION.md
+explanation.md
+
